@@ -1,46 +1,110 @@
 #!/bin/bash
 # Practical 1: Address Book (Create, Insert, Delete, Exit)
-# Format in file: ID|Name|Phone|Address
 
-DB="addressbook.txt"
+#!/bin/bash
 
-while true; do
-    printf "\n--- Address Book ---\na) Create address book\nb) Insert a record\nc) Delete a record\nd) Exit\nChoice: "
-    read -r ch
-    case "$ch" in
-        a|A)
-            : > "$DB"  # Create or clear the address book file
-            echo "Address book created."
-            ;;
-        b|B)
-            [ ! -f "$DB" ] && echo "Create address book first (option a)." && continue
-            read -r -p "ID: " id
-            # Reject empty or duplicate ID (exact match on column 1)
-            if [ -z "$id" ] || awk -F'|' -v id="$id" '$1==id{f=1;exit} END{exit !f}' "$DB"; then
-                echo "Error: Empty or duplicate ID. Record rejected."
-                continue
-            fi
-            read -r -p "Name: " name
-            read -r -p "Phone: " phone
-            read -r -p "Address: " addr
-            echo "$id|$name|$phone|$addr" >> "$DB"
-            echo "Record inserted."
-            ;;
-        c|C)
-            [ ! -s "$DB" ] && echo "Address book is empty or missing." && continue
-            read -r -p "Enter ID to delete: " id
-            if awk -F'|' -v id="$id" '$1==id{f=1;exit} END{exit !f}' "$DB"; then
-                awk -F'|' -v id="$id" '$1!=id' "$DB" > tmp && mv tmp "$DB"
-                echo "Record deleted."
-            else
-                echo "ID '$id' not found."
-            fi
-            ;;
-        d|D)
-            exit 0
-            ;;
-        *)
-            echo "Invalid choice."
-            ;;
+while true
+do
+    echo ""
+    echo "------ ADDRESS BOOK ------"
+    echo "1. Create Address Book"
+    echo "2. Insert Record"
+    echo "3. Delete Record"
+    echo "4. View Address Book"
+    echo "5. Modify Record"
+    echo "6. Exit"
+
+    echo "Enter your choice:"
+    read ch
+
+    case $ch in
+
+    1)
+        touch address.txt
+        echo "Address Book Created Successfully!"
+        ;;
+
+    2)
+        echo "Enter ID:"
+        read id
+
+        if grep -q "^$id " address.txt 2>/dev/null
+        then
+            echo "Duplicate ID! Record Already Exists."
+        else
+            echo "Enter Name:"
+            read name
+
+            echo "Enter Phone:"
+            read phone
+
+            echo "$id $name $phone" >> address.txt
+            echo "Record Inserted Successfully!"
+        fi
+        ;;
+
+    3)
+        echo "Enter ID to delete:"
+        read id
+
+        if grep -q "^$id " address.txt 2>/dev/null
+        then
+            grep -v "^$id " address.txt > temp.txt
+            mv temp.txt address.txt
+            echo "Record Deleted Successfully!"
+        else
+            echo "Record Not Found!"
+        fi
+        ;;
+
+    4)
+        echo "------ ADDRESS BOOK RECORDS ------"
+
+        if [ -s address.txt ]
+        then
+            printf "%-10s %-20s %-15s\n" "ID" "NAME" "PHONE"
+            echo "---------------------------------------------"
+
+            while read id name phone
+            do
+                printf "%-10s %-20s %-15s\n" "$id" "$name" "$phone"
+            done < address.txt
+        else
+            echo "Address Book is Empty!"
+        fi
+        ;;
+
+    5)
+        echo "Enter ID to modify:"
+        read id
+
+        if grep -q "^$id " address.txt 2>/dev/null
+        then
+            echo "Enter New Name:"
+            read name
+
+            echo "Enter New Phone:"
+            read phone
+
+            grep -v "^$id " address.txt > temp.txt
+            echo "$id $name $phone" >> temp.txt
+            mv temp.txt address.txt
+
+            echo "Record Modified Successfully!"
+        else
+            echo "Record Not Found!"
+        fi
+        ;;
+
+    6)
+        echo "Exiting Address Book..."
+        exit
+        ;;
+
+    *)
+        echo "Invalid Choice!"
+        ;;
+
     esac
 done
+
