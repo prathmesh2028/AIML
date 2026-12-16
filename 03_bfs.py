@@ -59,5 +59,5 @@ print(f"Explored Nodes Count: {len(explored)}")
 # Install dependencies: None (uses only built-in Python)
 #
 # Run:
-# python 3_bfs.py
+# python 03_bfs.py
 # ==========================================

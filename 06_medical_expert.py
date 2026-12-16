@@ -54,5 +54,5 @@ for i, facts in enumerate(test_facts, 1):
 # Install dependencies: None (uses only built-in Python)
 #
 # Run:
-# python 6_medical_expert.py
+# python 06_medical_expert.py
 # ==========================================

@@ -2,16 +2,17 @@
 # Original Question: 12
 
 import pandas as pd
+from pathlib import Path
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
-url = "https://raw.githubusercontent.com/StackOverflowRefactoring/mall-customers-segmentation/main/Mall_Customers.csv"
+dataset_path = Path(__file__).resolve().parent / "12_kmeans.csv"
 
 print("=== K-Means Clustering - Mall Customers ===")
-print("Loading dataset from:", url)
+print("Loading local dataset:", dataset_path.name)
 print()
 
-df = pd.read_csv(url)
+df = pd.read_csv(dataset_path)
 
 print("Dataset Shape:", df.shape)
 print("Columns:", list(df.columns))
@@ -50,7 +51,7 @@ for i in range(5):
 # Install dependencies:
 # pip install pandas scikit-learn numpy
 #
-# Internet Required: Yes (to download Mall Customers dataset)
+# Internet Required: No
 #
 # Run:
 # python 12_kmeans.py

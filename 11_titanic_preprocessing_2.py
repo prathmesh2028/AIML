@@ -2,15 +2,16 @@
 # Original Question: 11
 
 import pandas as pd
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 
-url = "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+dataset_path = Path(__file__).resolve().parent / "11_titanic_preprocessing_2.csv"
 
 print("=== Titanic Dataset Preparation (Alternative) ===")
-print("Loading dataset from:", url)
+print("Loading local dataset:", dataset_path.name)
 print()
 
-df = pd.read_csv(url)
+df = pd.read_csv(dataset_path)
 
 print("Original dataset:")
 print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
@@ -56,7 +57,7 @@ print(f"Testing: {X_test.shape[0]} samples")
 # Install dependencies:
 # pip install pandas scikit-learn
 #
-# Internet Required: Yes (to download Titanic dataset)
+# Internet Required: No
 #
 # Run:
 # python 11_titanic_preprocessing_2.py

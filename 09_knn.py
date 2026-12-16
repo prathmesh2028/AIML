@@ -1,7 +1,8 @@
 # KNN Classification - Breast Cancer Dataset, K=5, feature scaling, metrics
 # Original Question: 9
 
-from sklearn.datasets import load_breast_cancer
+import pandas as pd
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
@@ -10,11 +11,13 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 print("=== KNN Classification - Breast Cancer ===")
 print()
 
-data = load_breast_cancer()
-X, y = data.data, data.target
+dataset_path = Path(__file__).resolve().parent / "09_knn.csv"
+df = pd.read_csv(dataset_path)
+X = df.drop("target", axis=1)
+y = df["target"]
 
 print("Dataset Shape:", X.shape)
-print("Classes:", data.target_names)
+print("Classes:", ["malignant", "benign"])
 print()
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -51,5 +54,5 @@ print(cm)
 # pip install scikit-learn numpy
 #
 # Run:
-# python 9_knn.py
+# python 09_knn.py
 # ==========================================

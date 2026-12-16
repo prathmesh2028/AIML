@@ -62,5 +62,5 @@ for key, value in agent.peas.items():
 # Install dependencies: None (uses only built-in Python)
 #
 # Run:
-# python 2_room_agent.py
+# python 02_room_agent.py
 # ==========================================

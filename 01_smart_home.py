@@ -59,5 +59,5 @@ for key, value in peas.items():
 # Install dependencies: None (uses only built-in Python)
 #
 # Run:
-# python 1_smart_home.py
+# python 01_smart_home.py
 # ==========================================

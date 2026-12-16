@@ -1,7 +1,8 @@
 # Linear Regression - California Housing Dataset, 80:20 split, MSE, MAE, R2
 # Original Question: 8
 
-from sklearn.datasets import fetch_california_housing
+import pandas as pd
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
@@ -9,11 +10,13 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 print("=== Linear Regression - California Housing ===")
 print()
 
-data = fetch_california_housing()
-X, y = data.data, data.target
+dataset_path = Path(__file__).resolve().parent / "08_linear_regression.csv"
+df = pd.read_csv(dataset_path)
+X = df.drop("MedHouseVal", axis=1)
+y = df["MedHouseVal"]
 
 print("Dataset Shape:", X.shape)
-print("Features:", data.feature_names)
+print("Features:", list(X.columns))
 print()
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -44,8 +47,8 @@ print(f"R² Score: {r2:.4f}")
 # Install dependencies:
 # pip install scikit-learn numpy
 #
-# Internet Required: Yes (first run only, to download California Housing dataset)
+# Internet Required: No
 #
 # Run:
-# python 8_linear_regression.py
+# python 08_linear_regression.py
 # ==========================================

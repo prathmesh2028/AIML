@@ -23,15 +23,15 @@ This project is designed for BE Information Technology students preparing for th
 
 | # | Original Q | Practical Title | Difficulty | Python File |
 |---|------------|-----------------|------------|-------------|
-| 1 | 1 | Smart Home Controller Agent | Very Easy | 1_smart_home.py |
-| 2 | 2 | Intelligent Room Management Agent | Very Easy | 2_room_agent.py |
-| 3 | 3 | Breadth First Search | Easy | 3_bfs.py |
-| 4 | 4 | Depth First Search | Easy | 4_dfs.py |
-| 5 | 5 | Greedy Best First Search | Easy | 5_greedy_best_first.py |
-| 6 | 6 | Medical Expert System (Forward Chaining) | Easy | 6_medical_expert.py |
-| 7 | 7 | Titanic Data Preprocessing | Medium | 7_titanic_preprocessing.py |
-| 8 | 8 | Linear Regression | Medium | 8_linear_regression.py |
-| 9 | 9 | KNN Classification | Medium | 9_knn.py |
+| 1 | 1 | Smart Home Controller Agent | Very Easy | 01_smart_home.py |
+| 2 | 2 | Intelligent Room Management Agent | Very Easy | 02_room_agent.py |
+| 3 | 3 | Breadth First Search | Easy | 03_bfs.py |
+| 4 | 4 | Depth First Search | Easy | 04_dfs.py |
+| 5 | 5 | Greedy Best First Search | Easy | 05_greedy_best_first.py |
+| 6 | 6 | Medical Expert System (Forward Chaining) | Easy | 06_medical_expert.py |
+| 7 | 7 | Titanic Data Preprocessing | Medium | 07_titanic_preprocessing.py |
+| 8 | 8 | Linear Regression | Medium | 08_linear_regression.py |
+| 9 | 9 | KNN Classification | Medium | 09_knn.py |
 | 10 | 10 | Logistic Regression | Medium | 10_logistic_regression.py |
 | 11 | 11 | Titanic Dataset Preparation (Alternative) | Medium | 11_titanic_preprocessing_2.py |
 | 12 | 12 | K-Means Clustering | Medium | 12_kmeans.py |
@@ -39,19 +39,19 @@ This project is designed for BE Information Technology students preparing for th
 ## Difficulty Classification
 
 ### Very Easy
-- **1_smart_home.py** - Smart Home Controller Agent - Simple conditional logic
-- **2_room_agent.py** - Intelligent Room Management Agent - Simple class with methods
+- **01_smart_home.py** - Smart Home Controller Agent - Simple conditional logic
+- **02_room_agent.py** - Intelligent Room Management Agent - Simple class with methods
 
 ### Easy
-- **3_bfs.py** - Breadth First Search - Queue-based graph traversal
-- **4_dfs.py** - Depth First Search - Recursive graph traversal
-- **5_greedy_best_first.py** - Greedy Best First Search - Heuristic-based search
-- **6_medical_expert.py** - Medical Expert System - Rule-based inference
+- **03_bfs.py** - Breadth First Search - Queue-based graph traversal
+- **04_dfs.py** - Depth First Search - Recursive graph traversal
+- **05_greedy_best_first.py** - Greedy Best First Search - Heuristic-based search
+- **06_medical_expert.py** - Medical Expert System - Rule-based inference
 
 ### Medium
-- **7_titanic_preprocessing.py** - Titanic Data Preprocessing - Data cleaning with pandas
-- **8_linear_regression.py** - Linear Regression - Regression with sklearn
-- **9_knn.py** - KNN Classification - Classification with feature scaling
+- **07_titanic_preprocessing.py** - Titanic Data Preprocessing - Data cleaning with pandas
+- **08_linear_regression.py** - Linear Regression - Regression with sklearn
+- **09_knn.py** - KNN Classification - Classification with feature scaling
 - **10_logistic_regression.py** - Logistic Regression - Binary classification
 - **11_titanic_preprocessing_2.py** - Titanic Dataset Preparation (Alternative) - Alternative data preparation
 - **12_kmeans.py** - K-Means Clustering - Unsupervised clustering
@@ -63,34 +63,104 @@ This project is designed for BE Information Technology students preparing for th
 
 ## Installation Instructions
 
-### Step 1: Install Python
-Download and install Python 3.10 or higher from [python.org](https://www.python.org/downloads/)
+Python 3.10 or newer is required. Internet access is needed only to install the Python packages, not to run these programs after installation.
 
-### Step 2: Verify Python Installation
-Open Command Prompt and run:
-```cmd
-python --version
-```
+### Windows
 
-### Step 3: Open Project Folder
-Navigate to the project folder:
+Open Command Prompt or PowerShell in the project folder:
+
 ```cmd
 cd C:\IT\OS_practical\OS
-```
-
-### Step 4: Create Virtual Environment (Optional but Recommended)
-```cmd
+python --version
 python -m venv venv
 venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### Step 5: Install Dependencies
+To stop the virtual environment:
+
 ```cmd
-pip install -r requirements.txt
+deactivate
 ```
 
-### Step 6: Execute Individual Programs
-All programs are in the current folder. Simply run them using their numbered filename.
+### Ubuntu or Linux
+
+Open the terminal in the project folder:
+
+```bash
+cd /path/to/OS
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+If the `venv` module is missing:
+
+```bash
+sudo apt update
+sudo apt install python3-venv python3-pip
+```
+
+To stop the virtual environment:
+
+```bash
+deactivate
+```
+
+### VS Code
+
+1. Open the project folder in VS Code.
+2. Open a terminal using **Terminal → New Terminal**.
+3. On Windows, run:
+
+   ```cmd
+   python -m venv venv
+   venv\Scripts\activate
+   python -m pip install -r requirements.txt
+   ```
+
+4. On Ubuntu or Linux, run:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   ```
+
+5. Press `Ctrl+Shift+P`.
+6. Select **Python: Select Interpreter**.
+7. Select the `venv\Scripts\python.exe` interpreter on Windows or `.venv/bin/python` interpreter on Ubuntu/Linux.
+
+### Install a specific library
+
+With the virtual environment active, install only a required library:
+
+```bash
+python -m pip install pandas
+python -m pip install scikit-learn
+python -m pip install numpy
+```
+
+You can verify an installation:
+
+```bash
+python -m pip show pandas
+python -m pip show scikit-learn
+python -m pip show numpy
+```
+
+### Run a program
+
+All programs are in the project folder. Run one using its exact filename:
+
+```bash
+python 07_titanic_preprocessing.py
+```
+
+On Ubuntu, you may use `python3` instead of `python`.
 
 ## How to Execute Every Practical
 
@@ -101,7 +171,7 @@ All programs are in the current folder. Simply run them using their numbered fil
 
 **Run:**
 ```cmd
-python 1_smart_home.py
+python 01_smart_home.py
 ```
 
 **Expected Output:** Four test cases showing actions based on occupancy, light level, and temperature.
@@ -115,7 +185,7 @@ python 1_smart_home.py
 
 **Run:**
 ```cmd
-python 2_room_agent.py
+python 02_room_agent.py
 ```
 
 **Expected Output:** Four test cases showing actions based on occupancy, brightness, and temperature.
@@ -129,7 +199,7 @@ python 2_room_agent.py
 
 **Run:**
 ```cmd
-python 3_bfs.py
+python 03_bfs.py
 ```
 
 **Expected Output:** Path from A to G, path length, and count of explored nodes.
@@ -143,7 +213,7 @@ python 3_bfs.py
 
 **Run:**
 ```cmd
-python 4_dfs.py
+python 04_dfs.py
 ```
 
 **Expected Output:** Path from A to G, path length, and count of explored nodes.
@@ -157,7 +227,7 @@ python 4_dfs.py
 
 **Run:**
 ```cmd
-python 5_greedy_best_first.py
+python 05_greedy_best_first.py
 ```
 
 **Expected Output:** Path from A to G using heuristics and total path cost.
@@ -171,7 +241,7 @@ python 5_greedy_best_first.py
 
 **Run:**
 ```cmd
-python 6_medical_expert.py
+python 06_medical_expert.py
 ```
 
 **Expected Output:** Derived conclusions for three different input fact sets.
@@ -185,12 +255,12 @@ python 6_medical_expert.py
 
 **Run:**
 ```cmd
-python 7_titanic_preprocessing.py
+python 07_titanic_preprocessing.py
 ```
 
 **Expected Output:** Dataset shape before/after preprocessing, missing values handled, train/test split sizes.
 
-**Internet Required:** Yes (to download dataset)
+**Internet Required:** No (uses `07_titanic_preprocessing.csv`)
 
 ---
 
@@ -201,12 +271,12 @@ python 7_titanic_preprocessing.py
 
 **Run:**
 ```cmd
-python 8_linear_regression.py
+python 08_linear_regression.py
 ```
 
 **Expected Output:** MSE, MAE, and R² score evaluation metrics.
 
-**Internet Required:** Yes (first run only, to download dataset)
+**Internet Required:** No (uses `08_linear_regression.csv`)
 
 ---
 
@@ -217,7 +287,7 @@ python 8_linear_regression.py
 
 **Run:**
 ```cmd
-python 9_knn.py
+python 09_knn.py
 ```
 
 **Expected Output:** Accuracy, Precision, Recall, F1-score, and Confusion Matrix.
@@ -250,7 +320,7 @@ python 11_titanic_preprocessing_2.py
 
 **Expected Output:** Duplicate removal, column removal, missing value handling, train/test split.
 
-**Internet Required:** Yes (to download dataset)
+**Internet Required:** No (uses `11_titanic_preprocessing_2.csv`)
 
 ---
 
@@ -266,25 +336,21 @@ python 12_kmeans.py
 
 **Expected Output:** Cluster centers (scaled and original units), customer count per cluster.
 
-**Internet Required:** Yes (to download dataset)
+**Internet Required:** No (uses `12_kmeans.csv`)
 
 ---
 
 ## Dataset Information
 
-### Built-in Datasets (scikit-learn)
-- **California Housing Dataset** - Used in Linear Regression (8_linear_regression.py). Automatically downloaded by scikit-learn on first run.
-- **Breast Cancer Dataset** - Used in KNN Classification (9_knn.py) and Logistic Regression (10_logistic_regression.py). Built into scikit-learn.
+### Local Datasets
+- **07_titanic_preprocessing.csv** - Used by 07_titanic_preprocessing.py.
+- **08_linear_regression.csv** - Used by 08_linear_regression.py.
+- **09_knn.csv** - Used by 09_knn.py.
+- **10_logistic_regression.csv** - Used by 10_logistic_regression.py.
+- **11_titanic_preprocessing_2.csv** - Used by 11_titanic_preprocessing_2.py.
+- **12_kmeans.csv** - Used by 12_kmeans.py.
 
-### External Datasets (require internet)
-- **Titanic Dataset** - Used in 7_titanic_preprocessing.py and 11_titanic_preprocessing_2.py. Downloaded from GitHub (raw.githubusercontent.com).
-- **Mall Customers Dataset** - Used in K-Means Clustering (12_kmeans.py). Downloaded from GitHub.
-
-### What to do if dataset download fails
-1. Check your internet connection
-2. Try running the program again
-3. If GitHub is blocked, the dataset URLs may need to be changed to alternative sources
-4. For scikit-learn datasets, the first run may take longer to download
+All data-dependent programs read local CSV files and do not require internet access.
 
 ## Viva Preparation
 
@@ -378,13 +444,12 @@ python 12_kmeans.py
 pip install pandas scikit-learn numpy
 ```
 
-### Dataset download failure
-**Error:** Connection timeout or file not found
+### Dataset file not found
+**Error:** `FileNotFoundError`
 
 **Solution:**
-1. Check internet connection
-2. Try running the program again
-3. If GitHub is blocked, you may need to use a VPN or alternative dataset source
+1. Keep the CSV file in the same folder as the Python file.
+2. Run the program from the project folder or use `python <filename>.py`.
 
 ### Incorrect file path
 **Error:** File not found when running program
@@ -406,18 +471,24 @@ pip install -r requirements.txt
 
 ```
 C:\IT\OS_practical\OS\
-├── 1_smart_home.py
-├── 2_room_agent.py
-├── 3_bfs.py
-├── 4_dfs.py
-├── 5_greedy_best_first.py
-├── 6_medical_expert.py
-├── 7_titanic_preprocessing.py
-├── 8_linear_regression.py
-├── 9_knn.py
+├── 01_smart_home.py
+├── 02_room_agent.py
+├── 03_bfs.py
+├── 04_dfs.py
+├── 05_greedy_best_first.py
+├── 06_medical_expert.py
+├── 07_titanic_preprocessing.py
+├── 08_linear_regression.py
+├── 09_knn.py
 ├── 10_logistic_regression.py
 ├── 11_titanic_preprocessing_2.py
 ├── 12_kmeans.py
+├── 07_titanic_preprocessing.csv
+├── 08_linear_regression.csv
+├── 09_knn.csv
+├── 10_logistic_regression.csv
+├── 11_titanic_preprocessing_2.csv
+├── 12_kmeans.csv
 ├── requirements.txt
 └── README.md
 ```
@@ -429,7 +500,7 @@ C:\IT\OS_practical\OS\
 - **Difficulty Order:** Very Easy → Easy → Medium
 - **Dependencies Required:** pandas, scikit-learn, numpy
 - **Programs Successfully Tested:** All programs use standard libraries and should work without issues
-- **Programs Requiring Internet Access:** 7_titanic_preprocessing.py, 8_linear_regression.py (first run), 11_titanic_preprocessing_2.py, 12_kmeans.py
+- **Programs Requiring Internet Access:** None; all data-dependent programs use local CSV files
 
 ## Notes for Examination
 

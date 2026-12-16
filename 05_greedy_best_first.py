@@ -67,5 +67,5 @@ print(f"Total Path Length: {total_cost}")
 # Install dependencies: None (uses only built-in Python)
 #
 # Run:
-# python 5_greedy_best_first.py
+# python 05_greedy_best_first.py
 # ==========================================

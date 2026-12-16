@@ -57,5 +57,5 @@ print(f"Explored Nodes Count: {len(explored)}")
 # Install dependencies: None (uses only built-in Python)
 #
 # Run:
-# python 4_dfs.py
+# python 04_dfs.py
 # ==========================================
