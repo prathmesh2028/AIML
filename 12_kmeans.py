@@ -5,6 +5,7 @@ import pandas as pd
 from pathlib import Path
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
 
 dataset_path = Path(__file__).resolve().parent / "12_kmeans.csv"
 
@@ -43,6 +44,37 @@ print("Customer Count per Cluster:")
 for i in range(5):
     count = (df['Cluster'] == i).sum()
     print(f"  Cluster {i}: {count} customers")
+
+# Elbow method graph.
+inertia = []
+k_values = range(1, 11)
+for k in k_values:
+    model = KMeans(n_clusters=k, random_state=42, n_init=10)
+    model.fit(X_scaled)
+    inertia.append(model.inertia_)
+
+plt.figure(figsize=(7, 5))
+plt.plot(k_values, inertia, marker="o", color="purple")
+plt.title("K-Means Elbow Method")
+plt.xlabel("Number of Clusters (K)")
+plt.ylabel("Inertia")
+plt.xticks(k_values)
+plt.tight_layout()
+plt.show()
+
+# Scatter plot of customer clusters.
+plt.figure(figsize=(8, 6))
+scatter = plt.scatter(df["Annual Income (k$)"], df["Spending Score (1-100)"],
+                      c=df["Cluster"], cmap="viridis", s=50)
+plt.scatter(centers_original[:, 0], centers_original[:, 1],
+            c="red", marker="X", s=220, edgecolor="black", label="Centroids")
+plt.title("K-Means Customer Segments")
+plt.xlabel("Annual Income (k$)")
+plt.ylabel("Spending Score (1-100)")
+plt.legend()
+plt.colorbar(scatter, label="Cluster")
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # HOW TO RUN THIS PROGRAM

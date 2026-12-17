@@ -2,6 +2,8 @@
 # Original Question: 5
 
 import heapq
+import matplotlib.pyplot as plt
+import networkx as nx
 
 graph = {
     'A': [('B', 1), ('C', 4)],
@@ -59,6 +61,32 @@ print(f"Start Node: {start}")
 print(f"Goal Node: {goal}")
 print(f"Path: {' -> '.join(path)}")
 print(f"Total Path Length: {total_cost}")
+
+# Plot graph and heuristic values.
+G = nx.DiGraph()
+for node, neighbors in graph.items():
+    G.add_node(node)
+    G.add_edges_from((node, neighbor) for neighbor, _ in neighbors)
+
+pos = {
+    'A': (0, 2), 'B': (1, 3), 'C': (1, 1),
+    'D': (2, 4), 'E': (2, 3), 'F': (2, 1), 'G': (3, 2)
+}
+path_edges = list(zip(path, path[1:]))
+
+plt.figure(figsize=(9, 5))
+nx.draw(G, pos, with_labels=True, node_color="lightblue",
+        node_size=1000, font_weight="bold", arrows=True)
+nx.draw_networkx_nodes(G, pos, nodelist=path, node_color="orange", node_size=1000)
+nx.draw_networkx_edges(G, pos, edgelist=path_edges, edge_color="red",
+                       width=3, arrows=True)
+for node, (x, y) in pos.items():
+    plt.text(x, y - 0.28, f"h={heuristic[node]}",
+             ha="center", fontsize=9)
+plt.title("Greedy Best-First Search Graph")
+plt.axis("off")
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # HOW TO RUN THIS PROGRAM

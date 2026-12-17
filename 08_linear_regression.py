@@ -6,6 +6,8 @@ from pathlib import Path
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+import matplotlib.pyplot as plt
+import numpy as np
 
 print("=== Linear Regression - California Housing ===")
 print()
@@ -42,6 +44,19 @@ print("Model Evaluation Metrics:")
 print(f"Mean Squared Error (MSE): {mse:.4f}")
 print(f"Mean Absolute Error (MAE): {mae:.4f}")
 print(f"R² Score: {r2:.4f}")
+
+# Scatter plot: actual versus predicted house values.
+plt.figure(figsize=(7, 6))
+plt.scatter(y_test, y_pred, alpha=0.5, color="steelblue")
+perfect_line = np.linspace(y_test.min(), y_test.max(), 100)
+plt.plot(perfect_line, perfect_line, color="red", linestyle="--",
+         label="Perfect Prediction")
+plt.title("Linear Regression: Actual vs Predicted")
+plt.xlabel("Actual Median House Value")
+plt.ylabel("Predicted Median House Value")
+plt.legend()
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # HOW TO RUN THIS PROGRAM

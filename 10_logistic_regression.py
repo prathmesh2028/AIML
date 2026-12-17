@@ -7,6 +7,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 print("=== Logistic Regression - Breast Cancer ===")
 print()
@@ -48,6 +50,17 @@ print(f"F1-Score: {f1:.4f}")
 print()
 print("Confusion Matrix:")
 print(cm)
+
+# Heatmap: logistic regression confusion matrix.
+plt.figure(figsize=(6, 5))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Greens",
+            xticklabels=["Benign", "Malignant"],
+            yticklabels=["Benign", "Malignant"])
+plt.title("Logistic Regression Confusion Matrix")
+plt.xlabel("Predicted Label")
+plt.ylabel("Actual Label")
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # HOW TO RUN THIS PROGRAM

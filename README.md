@@ -33,6 +33,9 @@ All notebooks have been tested and can be run with Jupyter Notebook or VS Code.
 - NumPy
 - scikit-learn
 - Jupyter Notebook
+- matplotlib
+- seaborn
+- NetworkX
 
 The required packages are listed in `requirements.txt`.
 

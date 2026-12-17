@@ -4,6 +4,8 @@
 import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 dataset_path = Path(__file__).resolve().parent / "11_titanic_preprocessing_2.csv"
 
@@ -49,6 +51,25 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 print("80:20 Train-Test Split:")
 print(f"Training: {X_train.shape[0]} samples")
 print(f"Testing: {X_test.shape[0]} samples")
+
+# Graph: survival distribution after cleaning.
+plt.figure(figsize=(7, 4))
+sns.countplot(data=df, x="Survived", hue="Survived", palette="Set2", legend=False)
+plt.xticks([0, 1], ["Did Not Survive", "Survived"])
+plt.title("Titanic Survival Distribution")
+plt.xlabel("Survival Status")
+plt.ylabel("Passenger Count")
+plt.tight_layout()
+plt.show()
+
+# Heatmap: missing values in the processed dataset.
+plt.figure(figsize=(12, 5))
+sns.heatmap(df.isnull(), cbar=False, cmap="Reds")
+plt.title("Missing Values in Processed Titanic Dataset")
+plt.xlabel("Columns")
+plt.ylabel("Rows")
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # HOW TO RUN THIS PROGRAM

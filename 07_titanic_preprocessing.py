@@ -4,6 +4,8 @@
 import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 dataset_path = Path(__file__).resolve().parent / "07_titanic_preprocessing.csv"
 
@@ -49,6 +51,27 @@ print()
 
 print("Final Processed Dataset Info:")
 print(df.info())
+
+# Graph: target distribution.
+plt.figure(figsize=(7, 4))
+sns.countplot(data=df, x="Survived", hue="Survived", palette="Set2", legend=False)
+plt.xticks([0, 1], ["Did Not Survive", "Survived"])
+plt.title("Titanic Survival Distribution")
+plt.xlabel("Survival Status")
+plt.ylabel("Passenger Count")
+plt.tight_layout()
+plt.show()
+
+# Graph: missing values remaining after preprocessing.
+missing_counts = df.isnull().sum()
+plt.figure(figsize=(10, 4))
+missing_counts.plot(kind="bar", color="tomato")
+plt.title("Missing Values After Preprocessing")
+plt.xlabel("Column")
+plt.ylabel("Missing Value Count")
+plt.xticks(rotation=45, ha="right")
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # HOW TO RUN THIS PROGRAM
