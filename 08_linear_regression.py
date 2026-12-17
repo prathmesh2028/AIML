@@ -12,8 +12,11 @@ print()
 
 dataset_path = Path(__file__).resolve().parent / "08_linear_regression.csv"
 df = pd.read_csv(dataset_path)
-X = df.drop("MedHouseVal", axis=1)
-y = df["MedHouseVal"]
+
+# The downloaded housing dataset uses these column names.
+df = df.fillna(df.median(numeric_only=True))
+X = pd.get_dummies(df.drop("median_house_value", axis=1), columns=["ocean_proximity"], dtype=int)
+y = df["median_house_value"]
 
 print("Dataset Shape:", X.shape)
 print("Features:", list(X.columns))

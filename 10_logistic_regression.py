@@ -13,7 +13,10 @@ print()
 
 dataset_path = Path(__file__).resolve().parent / "10_logistic_regression.csv"
 df = pd.read_csv(dataset_path)
-X = df.drop("target", axis=1)
+
+# Convert the diagnosis labels from M/B to malignant/benign (1/0).
+df["target"] = df["diagnosis"].map({"M": 1, "B": 0})
+X = df.drop(columns=["id", "diagnosis", "target"])
 y = df["target"]
 
 print("Dataset Shape:", X.shape)

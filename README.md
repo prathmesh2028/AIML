@@ -65,6 +65,21 @@ This project is designed for BE Information Technology students preparing for th
 
 Python 3.10 or newer is required. Internet access is needed only to install the Python packages, not to run these programs after installation.
 
+### Run in Jupyter Notebook
+
+From the project folder, install Jupyter and start it:
+
+```cmd
+python -m pip install -r requirements.txt
+python -m jupyter notebook
+```
+
+Jupyter will open in your browser. Open the matching `.ipynb` file from the project folder and run
+each code cell with `Shift+Enter`. To run every cell in a notebook, use **Run All** in the Jupyter toolbar.
+
+When a notebook is opened in VS Code, select the Python interpreter from the project virtual environment
+(`venv\Scripts\python.exe` on Windows) as the notebook kernel.
+
 ### Windows
 
 Open Command Prompt or PowerShell in the project folder:
